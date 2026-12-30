@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CARBONIZE — Turn Your Green Projects Into Carbon Credits &amp; Real Cash</title>
+
+  <!-- Google Fonts: Cormorant Garamond (classic serif logo), Inter (clean slide deck sans), JetBrains Mono (bills & cert IDs) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F6F4EE',
+            creamDark: '#ECE9DF',
+            forest: '#18392B',
+            forestLight: '#23503D',
+            slateBlue: '#4B648E',
+            terracotta: '#8C583A',
+            ink: '#1F2421',
+            muted: '#5A615D',
+            hairline: '#C9C4B8',
+          },
+          fontFamily: {
+            serifLogo: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          boxShadow: {
+            card: '0 8px 30px rgba(24, 57, 43, 0.05)',
+            soft: '0 2px 12px rgba(24, 57, 43, 0.04)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F6F4EE;
+      color: #1F2421;
+    }
+
+    /* Custom editorial range slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #DCD8CC;
+      height: 6px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #18392B;
+      cursor: pointer;
+      border: 3px solid #F6F4EE;
+      box-shadow: 0 2px 8px rgba(24, 57, 43, 0.35);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    /* Subtle active step pulse in forest green / slate blue */
+    @keyframes stepPulse {
+      0%, 100% { border-color: #18392B; box-shadow: 0 0 0 3px rgba(24, 57, 43, 0.10); }
+      50% { border-color: #4B648E; box-shadow: 0 0 0 6px rgba(75, 100, 142, 0.08); }
+    }
+    .step-active {
+      animation: stepPulse 1.6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-forest selection:text-cream overflow-x-hidden">
+
+  <!-- Toast Notification (No alert() used) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-white border-2 border-forest rounded-2xl px-5 py-4 shadow-card flex items-center gap-3 max-w-sm">
+      <div class="w-9 h-9 rounded-xl bg-forest text-cream flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <div>
+        <p id="toast-title" class="font-semibold text-sm text-forest">Done</p>
+        <p id="toast-msg" class="text-xs text-muted mt-0.5">Action completed successfully.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. STICKY NAVBAR -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-cream/90 border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 py-2.5 flex items-center justify-between">
+      <!-- Reusable Compact Inline SVG Logo -->
+      <a href="#" class="flex items-center gap-2 shrink-0" aria-label="CARBONIZE Home">
+        <svg viewBox="0 0 360 72" class="h-10 sm:h-11 w-auto" xmlns="http://www.w3.org/2000/svg">
+          <!-- Terracotta subtle offset shadow accent -->
+          <text x="2.5" y="49.5" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="52" letter-spacing="4" fill="#8C583A" opacity="0.45">CARBONIZE</text>
+          <!-- Deep forest green serif wordmark -->
+          <text x="0" y="48" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="52" letter-spacing="4" fill="#18392B">CARBONIZE</text>
+          <!-- Delicate molecular nodes inside the C -->
+          <g stroke="#18392B" stroke-width="1.3" fill="none">
+            <line x1="17" y1="30" x2="25" y2="23" />
+            <line x1="17" y1="30" x2="25" y2="37" />
+            <circle cx="15.5" cy="30" r="2.2" fill="#F6F4EE" />
+            <circle cx="26.5" cy="22" r="2" fill="#F6F4EE" />
+            <circle cx="26.5" cy="38" r="2" fill="#F6F4EE" />
+          </g>
+          <!-- Two small botanical leaves curling from C toward A -->
+          <g stroke="#18392B" stroke-width="1.2" fill="#F6F4EE">
+            <path d="M29,46 C33,42 38,37 42,31" fill="none" />
+            <path d="M35,40 C34,34 38,30 43,29 C43,35 39,39 35,40 Z" />
+            <path d="M38,44 C42,40 48,40 53,42 C48,46 42,46 38,44 Z" />
+          </g>
+          <!-- Tagline -->
+          <text x="180" y="65" text-anchor="middle" font-family="Inter, sans-serif" font-weight="500" font-size="9.5" letter-spacing="3.5" fill="#1F2421">ZERO EMISSION, NEW VISION</text>
+        </svg>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
+        <a href="#how-it-works" class="hover:text-forest transition-colors">How It Works</a>
+        <a href="#demo" class="hover:text-forest transition-colors">Live Demo</a>
+        <a href="#pricing" class="hover:text-forest transition-colors">Pricing</a>
+        <a href="#early-access" class="hover:text-forest transition-colors">Get Started</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#demo" class="bg-forest hover:bg-forestLight text-cream font-medium text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-all shadow-soft">
+          Try Free Demo
+        </a>
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg border border-hairline text-forest" aria-label="Open menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-hairline px-4 py-4 space-y-3 text-sm font-medium">
+      <a href="#how-it-works" class="block text-ink hover:text-forest py-1">How It Works</a>
+      <a href="#demo" class="block text-ink hover:text-forest py-1">Live Demo</a>
+      <a href="#pricing" class="block text-ink hover:text-forest py-1">Pricing</a>
+      <a href="#early-access" class="block text-ink hover:text-forest py-1">Get Started</a>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION (Modeled after the Title Slide) -->
+  <section class="bg-cream border-b border-hairline">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-20 sm:py-28 text-center">
+      <!-- Centered Large CARBONIZE SVG Logo -->
+      <div class="flex justify-center mb-8">
+        <svg viewBox="0 0 540 120" class="w-full max-w-[460px] h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CARBONIZE — Zero Emission, New Vision">
+          <!-- Terracotta subtle offset shadow edge -->
+          <text x="273" y="74" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="82" letter-spacing="6" fill="#8C583A" opacity="0.55">CARBONIZE</text>
+          <!-- Deep forest green serif wordmark -->
+          <text x="270" y="72" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="82" letter-spacing="6" fill="#18392B">CARBONIZE</text>
+          <!-- Delicate molecular-node motif inside the C -->
+          <g stroke="#18392B" stroke-width="1.8" fill="none">
+            <line x1="25" y1="45" x2="38" y2="34" />
+            <line x1="25" y1="45" x2="38" y2="56" />
+            <circle cx="23" cy="45" r="3.4" fill="#F6F4EE" />
+            <circle cx="40" cy="32.5" r="3" fill="#F6F4EE" />
+            <circle cx="40" cy="57.5" r="3" fill="#F6F4EE" />
+          </g>
+          <!-- Botanical leaves curling from bottom of C toward A -->
+          <g stroke="#18392B" stroke-width="1.6" fill="#F6F4EE">
+            <path d="M44,69 C51,63 59,56 64,46" fill="none" />
+            <path d="M54,60 C52,51 58,45 66,43 C66,52 60,58 54,60 Z" />
+            <path d="M58,66 C65,60 74,60 82,63 C75,69 65,69 58,66 Z" />
+          </g>
+          <!-- Clean tracked tagline -->
+          <text x="270" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-weight="500" font-size="15.5" letter-spacing="4.5" fill="#1F2421">ZERO EMISSION, NEW VISION</text>
+        </svg>
+      </div>
+
+      <!-- Thin horizontal editorial divider line -->
+      <div class="max-w-2xl mx-auto h-px bg-hairline mb-8"></div>
+
+      <!-- Slide Title & Subtitle -->
+      <h1 class="font-sans font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-ink leading-tight">
+        Turn Your Green Projects Into Carbon Credits &amp; Real Cash.
+      </h1>
+      <p class="mt-4 text-base sm:text-lg text-muted max-w-2xl mx-auto leading-relaxed">
+        We take in your green projects—like rooftop solar or biogas—get your carbon credits verified and approved, and help you sell them to real buyers. No expensive consultants. No confusing forms.
+      </p>
+
+      <!-- Two Clean CTAs -->
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#demo" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-forest hover:bg-forestLight text-cream font-semibold text-sm sm:text-base px-8 py-3.5 rounded-xl transition-all shadow-soft">
+          Try the 3-Step Demo
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </a>
+        <a href="#pricing" class="w-full sm:w-auto inline-flex items-center justify-center bg-transparent hover:bg-creamDark text-forest border border-forest font-semibold text-sm sm:text-base px-8 py-3.5 rounded-xl transition-all">
+          See Pricing
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. OLD WAY VS. CARBONIZE (3-Card Slide Layout with #4B648E Slate-Blue Borders) -->
+  <section id="how-it-works" class="bg-cream border-b border-hairline py-20 sm:py-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="mb-6">
+        <p class="text-xs font-semibold uppercase tracking-widest text-muted">WHY CHOOSE US</p>
+        <h2 class="mt-2 font-sans font-bold text-3xl sm:text-4xl text-ink tracking-tight">
+          The Old Way vs. CARBONIZE
+        </h2>
+        <p class="mt-2 text-base text-muted">
+          No expensive consultants or confusing paperwork—we handle everything from project intake to getting you paid.
+        </p>
+      </div>
+
+      <!-- Thin horizontal divider line -->
+      <div class="w-full h-px bg-hairline mb-10"></div>
+
+      <!-- 3 Rounded Cards with crisp #4B648E slate-blue borders -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white/75 border-2 border-slateBlue rounded-3xl p-8 flex flex-col justify-start min-h-[240px] shadow-soft">
+          <h3 class="font-sans font-bold text-xl text-ink mb-5">The Old Way</h3>
+          <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+            Expensive consultants charge big fees, ask for endless spreadsheets, take months to reply, and still leave you figuring out how to sell your credits alone.
+          </p>
+        </div>
+
+        <div class="bg-white/75 border-2 border-slateBlue rounded-3xl p-8 flex flex-col justify-start min-h-[240px] shadow-soft">
+          <h3 class="font-sans font-bold text-xl text-ink mb-5">Small Projects Alone</h3>
+          <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+            Your rooftop solar or biogas plant saves real pollution every month, but audit costs are too high and big buyers are hard to reach on your own.
+          </p>
+        </div>
+
+        <div class="bg-white border-2 border-forest rounded-3xl p-8 flex flex-col justify-start min-h-[240px] shadow-card">
+          <h3 class="font-sans font-bold text-xl text-forest mb-5">The CARBONIZE Way</h3>
+          <p class="text-sm sm:text-[15px] text-ink leading-relaxed">
+            We bring in your green project, read your simple monthly bills, get your carbon credits approved, and connect you with real buyers so you earn cash.
+          </p>
+        </div>
+      </div>
+
+      <!-- Centered Bold Takeaway -->
+      <p class="mt-12 text-center font-sans font-bold text-base sm:text-lg text-ink">
+        Simple, honest, and built for everyday Indian factory and shop owners.
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE 3-STEP LIVE DEMO -->
+  <section id="demo" class="bg-creamDark/60 border-b border-hairline py-20 sm:py-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10">
+        <p class="text-xs font-semibold uppercase tracking-widest text-terracotta">LIVE DEMO</p>
+        <h2 class="mt-2 font-sans font-bold text-3xl sm:text-4xl text-ink tracking-tight">
+          See how your project earns carbon credits in 3 steps
+        </h2>
+        <p class="mt-3 text-muted text-base max-w-2xl mx-auto">
+          Pick a sample factory below or upload your own electricity, diesel, or solar bill. Everything runs right in your browser—your files stay private.
+        </p>
+
+        <!-- Sample Project Buttons -->
+        <div class="mt-7 flex flex-wrap justify-center gap-3">
+          <button onclick="runDemo('wire')" id="btn-wire" class="px-6 py-3 rounded-xl bg-forest hover:bg-forestLight text-cream font-semibold text-sm transition-all shadow-soft">
+            Wire Factory
+          </button>
+          <button onclick="runDemo('textile')" id="btn-textile" class="px-6 py-3 rounded-xl bg-white hover:bg-cream text-forest border border-slateBlue font-semibold text-sm transition-all">
+            Small Textile Shop
+          </button>
+        </div>
+
+        <!-- Upload Your Own Bill + Randomized Sample Bill Generator -->
+        <div class="mt-6 max-w-3xl mx-auto bg-white border-2 border-dashed border-slateBlue/70 hover:border-forest rounded-2xl p-5 sm:p-6 transition-colors shadow-soft">
+          <input
+            id="bill-upload"
+            type="file"
+            accept=".txt,.csv,.pdf,image/*"
+            class="hidden"
+            onchange="handleFileUpload(event)"
+          />
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+              <p class="font-semibold text-base text-ink">Or Try Your Own Bill File</p>
+              <p class="text-xs sm:text-sm text-muted mt-1">
+                Upload a <span class="font-mono text-forest">.txt</span>, <span class="font-mono text-forest">.csv</span>, <span class="font-mono text-forest">.pdf</span>, or bill photo, or generate a realistic Indian DISCOM sample bill.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onclick="document.getElementById('bill-upload').click()"
+                class="px-4 py-2.5 rounded-xl bg-forest hover:bg-forestLight text-cream font-semibold text-xs transition-all"
+              >
+                Upload Bill
+              </button>
+              <button
+                type="button"
+                onclick="openSampleBillPreview()"
+                class="px-4 py-2.5 rounded-xl bg-cream hover:bg-creamDark text-forest border border-slateBlue font-medium text-xs transition-all"
+              >
+                Preview Sample Bill
+              </button>
+              <button
+                type="button"
+                onclick="downloadSampleBill()"
+                class="px-4 py-2.5 rounded-xl bg-cream hover:bg-creamDark text-ink border border-hairline font-mono text-xs transition-all"
+              >
+                Download Sample Bill (.txt)
+              </button>
+            </div>
+          </div>
+
+          <!-- Uploaded File Pill -->
+          <div id="upload-preview" class="hidden mt-4 pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-ink">
+            <span id="upload-file-meta" class="text-forest font-medium truncate max-w-full"></span>
+            <button type="button" onclick="runUploadedDemo()" class="px-3 py-1.5 rounded-lg bg-forest text-cream font-sans font-semibold text-xs hover:bg-forestLight transition-colors">
+              Run Again
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Step Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div id="demo-card-1" class="bg-white border-2 border-slateBlue/60 rounded-3xl p-6 transition-all shadow-soft">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-cream text-forest border border-hairline">STEP 1</span>
+            <span id="demo-badge-1" class="text-xs font-mono text-muted">Waiting</span>
+          </div>
+          <h3 class="font-sans font-bold text-lg text-ink">Bring In Your Project</h3>
+          <p class="mt-2 text-sm text-muted leading-relaxed">
+            Upload your monthly electricity, diesel, or rooftop solar bills so we can read your energy numbers.
+          </p>
+          <div class="mt-5 pt-4 border-t border-hairline font-mono text-xs text-muted" id="demo-out-1">
+            Pick a sample project or upload a bill above.
+          </div>
+        </div>
+
+        <div id="demo-card-2" class="bg-white border-2 border-slateBlue/60 rounded-3xl p-6 transition-all shadow-soft">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-cream text-forest border border-hairline">STEP 2</span>
+            <span id="demo-badge-2" class="text-xs font-mono text-muted">Waiting</span>
+          </div>
+          <h3 class="font-sans font-bold text-lg text-ink">Get Credits Approved</h3>
+          <p class="mt-2 text-sm text-muted leading-relaxed">
+            We verify your numbers (<span class="font-mono text-ink">kWh</span>, Diesel <span class="font-mono text-ink">L</span>, Solar <span class="font-mono text-ink">kWh</span>, <span class="font-mono text-ink">₹</span>) and prepare your carbon credits for approval.
+          </p>
+          <div class="mt-5 pt-4 border-t border-hairline font-mono text-xs text-muted" id="demo-out-2">
+            No confusing forms or manual spreadsheets.
+          </div>
+        </div>
+
+        <div id="demo-card-3" class="bg-white border-2 border-slateBlue/60 rounded-3xl p-6 transition-all shadow-soft">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-cream text-forest border border-hairline">STEP 3</span>
+            <span id="demo-badge-3" class="text-xs font-mono text-muted">Waiting</span>
+          </div>
+          <h3 class="font-sans font-bold text-lg text-ink">Sell Credits for Cash</h3>
+          <p class="mt-2 text-sm text-muted leading-relaxed">
+            See your calculated <span class="font-mono text-ink">tCO₂e</span>, solar CO₂ saved, and estimated cash value ready to sell to real buyers.
+          </p>
+          <div class="mt-5 pt-4 border-t border-hairline font-mono text-xs text-muted" id="demo-out-3">
+            Ready to sell and download your certificate.
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Banner -->
+      <div id="demo-result" class="hidden mt-6 bg-white border-2 border-forest rounded-3xl p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-card">
+        <div>
+          <p class="font-mono text-xs uppercase text-terracotta font-semibold">Completed · Verification Summary Ready</p>
+          <p id="demo-result-title" class="font-sans font-bold text-xl text-forest mt-1">Wire Factory — Credits Ready to Sell</p>
+          <p id="demo-result-desc" class="text-sm text-muted mt-1">Your project is ready for verification and direct buyer matching.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onclick="openCertificatePreview()"
+            class="px-4 py-2.5 rounded-xl bg-cream hover:bg-creamDark text-forest border border-slateBlue font-semibold text-xs transition-all"
+          >
+            Preview Certificate
+          </button>
+          <button
+            type="button"
+            onclick="downloadFinalCertificate()"
+            class="inline-flex items-center gap-2 bg-forest hover:bg-forestLight text-cream font-semibold text-xs px-5 py-2.5 rounded-xl transition-all shadow-soft"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>
+            </svg>
+            Download Final Certificate (PNG)
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. TWO EASY-TO-READ BENEFIT CARDS -->
+  <section class="bg-cream border-b border-hairline py-16 sm:py-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white border-2 border-slateBlue rounded-3xl p-8 shadow-soft">
+          <span class="font-mono text-xs uppercase text-terracotta font-semibold">Benefit 1</span>
+          <h3 class="font-sans font-bold text-2xl text-ink mt-2">
+            Fast, hassle-free project approval
+          </h3>
+          <p class="mt-3 text-sm sm:text-base text-muted leading-relaxed">
+            We take in your green project—like rooftop solar or biogas—read your simple monthly bills, and handle all the paperwork to get your carbon credits verified and approved quickly.
+          </p>
+        </div>
+
+        <div class="bg-white border-2 border-slateBlue rounded-3xl p-8 shadow-soft">
+          <span class="font-mono text-xs uppercase text-terracotta font-semibold">Benefit 2</span>
+          <h3 class="font-sans font-bold text-2xl text-ink mt-2">
+            Real buyers so you actually get paid
+          </h3>
+          <p class="mt-3 text-sm sm:text-base text-muted leading-relaxed">
+            Getting credits approved is only half the job. We bundle small MSME projects together and connect your approved credits with real buyers so you turn clean energy into extra cash.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SIMPLE PRICING & SOLAR SAVINGS CHECKER -->
+  <section id="pricing" class="bg-cream border-b border-hairline py-20 sm:py-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-12">
+        <p class="text-xs font-semibold uppercase tracking-widest text-muted">SIMPLE PRICING</p>
+        <h2 class="mt-2 font-sans font-bold text-3xl sm:text-4xl text-ink tracking-tight">
+          One simple flat fee. No surprises.
+        </h2>
+        <p class="mt-2 text-muted text-base">No big consultant bills. Cancel anytime.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: ₹5,000/month Plan Card -->
+        <div class="lg:col-span-5 bg-white border-2 border-forest rounded-3xl p-8 shadow-card">
+          <span class="font-mono text-xs uppercase text-terracotta font-semibold">All-In-One Plan</span>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span class="font-serifLogo font-bold text-5xl text-forest">₹5,000</span>
+            <span class="text-muted font-medium">/ month</span>
+          </div>
+          <p class="text-sm text-muted mt-1">₹60,000 / year · Simple flat fee</p>
+
+          <ul class="mt-7 space-y-3.5 text-sm text-ink">
+            <li class="flex items-start gap-2.5">
+              <span class="text-forest font-bold mt-0.5">✓</span>
+              <span>Bringing in your solar or green project</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-forest font-bold mt-0.5">✓</span>
+              <span>Simple monthly bill reading (no typing needed)</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-forest font-bold mt-0.5">✓</span>
+              <span>Getting your carbon credits verified &amp; approved</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-forest font-bold mt-0.5">✓</span>
+              <span>Help selling your credits to real buyers for cash</span>
+            </li>
+          </ul>
+
+          <a href="#early-access" class="mt-8 block text-center w-full bg-forest hover:bg-forestLight text-cream font-semibold text-sm py-3.5 rounded-xl transition-all">
+            Get Early Access
+          </a>
+        </div>
+
+        <!-- Right: Interactive Solar Savings Checker Slider -->
+        <div class="lg:col-span-7 bg-white border-2 border-slateBlue rounded-3xl p-8 shadow-soft">
+          <span class="font-mono text-xs uppercase text-slateBlue font-semibold">Solar Savings Checker</span>
+          <h3 class="font-sans font-bold text-2xl text-ink mt-1">
+            See how much your solar panels can earn
+          </h3>
+          <p class="text-sm text-muted mt-1">
+            Move the slider to match your rooftop solar size and see your estimated yearly carbon credits and extra money earned.
+          </p>
+
+          <div class="mt-8">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-sm text-ink font-medium">Project Solar Capacity</span>
+              <span id="solar-kw-val" class="font-mono text-2xl font-semibold text-forest">50 kW</span>
+            </div>
+            <input id="solar-slider" type="range" min="10" max="250" step="10" value="50" class="w-full" oninput="updateSolar(this.value)" />
+            <div class="flex justify-between font-mono text-xs text-muted mt-2">
+              <span>10 kW</span>
+              <span>100 kW</span>
+              <span>250 kW</span>
+            </div>
+          </div>
+
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-cream border border-hairline rounded-2xl p-5">
+              <p class="text-xs font-mono uppercase text-muted">Est. Yearly CO₂ Saved</p>
+              <p id="solar-co2" class="font-mono text-2xl font-semibold text-forest mt-1">59.0 tCO₂e</p>
+              <p class="text-xs text-muted mt-1">Based on ~1,440 kWh/kW/year</p>
+            </div>
+            <div class="bg-cream border border-slateBlue rounded-2xl p-5">
+              <p class="text-xs font-mono uppercase text-slateBlue">Est. Yearly Extra Income</p>
+              <p id="solar-payout" class="font-mono text-2xl font-semibold text-forest mt-1">₹45,000 – ₹75,000</p>
+              <p class="text-xs text-muted mt-1">Indicative credit value range</p>
+            </div>
+          </div>
+
+          <p class="mt-5 text-xs text-muted leading-relaxed">
+            * Indicative estimate based on typical Indian solar output and voluntary carbon credit rates. Actual earnings depend on verified generation and buyer market prices.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. EARLY ACCESS FOOTER -->
+  <footer id="early-access" class="bg-creamDark/70 py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="bg-white border-2 border-slateBlue rounded-3xl p-8 sm:p-10 text-center shadow-card">
+        <div class="flex justify-center mb-3">
+          <svg viewBox="0 0 360 72" class="h-12 w-auto" xmlns="http://www.w3.org/2000/svg">
+            <text x="2.5" y="49.5" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="52" letter-spacing="4" fill="#8C583A" opacity="0.45">CARBONIZE</text>
+            <text x="0" y="48" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="52" letter-spacing="4" fill="#18392B">CARBONIZE</text>
+            <g stroke="#18392B" stroke-width="1.3" fill="none">
+              <line x1="17" y1="30" x2="25" y2="23" />
+              <line x1="17" y1="30" x2="25" y2="37" />
+              <circle cx="15.5" cy="30" r="2.2" fill="#FFFFFF" />
+              <circle cx="26.5" cy="22" r="2" fill="#FFFFFF" />
+              <circle cx="26.5" cy="38" r="2" fill="#FFFFFF" />
+            </g>
+            <g stroke="#18392B" stroke-width="1.2" fill="#FFFFFF">
+              <path d="M29,46 C33,42 38,37 42,31" fill="none" />
+              <path d="M35,40 C34,34 38,30 43,29 C43,35 39,39 35,40 Z" />
+              <path d="M38,44 C42,40 48,40 53,42 C48,46 42,46 38,44 Z" />
+            </g>
+            <text x="180" y="65" text-anchor="middle" font-family="Inter, sans-serif" font-weight="500" font-size="9.5" letter-spacing="3.5" fill="#1F2421">ZERO EMISSION, NEW VISION</text>
+          </svg>
+        </div>
+
+        <h2 class="mt-2 font-sans font-bold text-2xl sm:text-3xl text-ink">
+          Ready to turn your green project into cash?
+        </h2>
+        <p class="mt-2 text-muted text-sm sm:text-base max-w-lg mx-auto">
+          Leave your details below. Our team will reach out to bring in your project, approve your credits, and help you sell them.
+        </p>
+
+        <form onsubmit="handleFormSubmit(event)" class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+          <input id="ea-name" type="text" required placeholder="Your Name" class="bg-cream border border-hairline focus:border-forest rounded-xl px-4 py-3.5 text-sm text-ink outline-none transition-colors" />
+          <input id="ea-shop" type="text" required placeholder="Business / Factory Name" class="bg-cream border border-hairline focus:border-forest rounded-xl px-4 py-3.5 text-sm text-ink outline-none transition-colors" />
+          <input id="ea-contact" type="text" required placeholder="Phone or Email" class="bg-cream border border-hairline focus:border-forest rounded-xl px-4 py-3.5 text-sm text-ink outline-none transition-colors" />
+          <button type="submit" class="sm:col-span-3 mt-2 bg-forest hover:bg-forestLight text-cream font-semibold text-sm sm:text-base py-3.5 rounded-xl transition-all shadow-soft">
+            Request Early Access
+          </button>
+        </form>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
+        <p>© 2026 CARBONIZE — Zero Emission, New Vision.</p>
+        <p>Built in India · Helping Indian MSMEs turn green projects into real cash</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sample Bill Preview Modal -->
+  <div id="bill-preview-modal" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border-2 border-slateBlue rounded-3xl w-full max-w-4xl max-h-[88vh] flex flex-col shadow-card overflow-hidden">
+      <div class="px-5 py-4 border-b border-hairline flex flex-wrap items-center justify-between gap-3 bg-cream">
+        <div>
+          <p class="font-semibold text-base text-ink">Indian Industrial Bill Preview</p>
+          <p id="preview-bill-subtitle" class="font-mono text-xs text-forest mt-0.5">Randomized DISCOM + DG Fuel + Solar Statement</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="regenerateAndPreviewBill()" class="px-3 py-2 rounded-lg bg-white hover:bg-creamDark text-ink border border-hairline font-mono text-xs transition-all">
+            Generate New Random Bill
+          </button>
+          <button type="button" onclick="testGeneratedBillInDemo()" class="px-3.5 py-2 rounded-lg bg-forest hover:bg-forestLight text-cream font-semibold text-xs transition-all">
+            Test This Bill in Demo
+          </button>
+          <button type="button" onclick="downloadCurrentGeneratedBill()" class="px-3 py-2 rounded-lg bg-cream hover:bg-creamDark text-forest border border-slateBlue font-mono text-xs transition-all">
+            Download .txt
+          </button>
+          <button type="button" onclick="closeSampleBillPreview()" class="p-2 rounded-lg text-muted hover:text-ink hover:bg-creamDark transition-colors" aria-label="Close preview">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="p-4 sm:p-5 overflow-auto bg-[#FBF9F4] flex-1">
+        <pre id="bill-preview-content" class="font-mono text-[11px] sm:text-xs leading-relaxed text-ink whitespace-pre overflow-x-auto"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Final Certificate Preview Modal -->
+  <div id="cert-preview-modal" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border-2 border-forest rounded-3xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-card overflow-hidden">
+      <div class="px-5 py-4 border-b border-hairline flex flex-wrap items-center justify-between gap-3 bg-cream">
+        <div>
+          <p class="font-semibold text-base text-ink">Final Carbon Certificate Preview</p>
+          <p id="cert-preview-subtitle" class="font-mono text-xs text-forest mt-0.5">High-resolution PNG (1200×850) ready to download</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="downloadFinalCertificate()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-forest hover:bg-forestLight text-cream font-semibold text-xs transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>
+            </svg>
+            Download PNG
+          </button>
+          <button type="button" onclick="closeCertificatePreview()" class="px-3 py-2 rounded-lg bg-white hover:bg-creamDark text-ink border border-hairline font-mono text-xs transition-colors">
+            Close
+          </button>
+        </div>
+      </div>
+      <div class="p-4 sm:p-6 overflow-auto bg-creamDark flex-1 flex items-center justify-center">
+        <canvas id="certificate-canvas" width="1200" height="850" class="w-full max-w-full h-auto rounded-xl border border-hairline shadow-card"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Toast Notification Helper
+    let toastTimeout = null;
+    function showToast(title, msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3800);
+    }
+
+    // Early Access Form Submit
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('ea-name').value.trim();
+      const shop = document.getElementById('ea-shop').value.trim();
+      e.target.reset();
+      showToast('Thank you, ' + name, `We saved ${shop} on our early access list and will be in touch soon.`);
+    }
+
+    // 3-Step Demo Data
+    const demos = {
+      wire: {
+        title: 'Wire Factory',
+        step1: 'Project brought in: Rooftop solar + monthly bills (18,500 kWh, 450 L diesel).',
+        step2: 'Numbers verified: 18,500 kWh grid, 450 L HSD, 4,200 kWh solar & ₹1,62,400 total bill.',
+        step3: 'Ready to sell: ~16.38 tCO₂e footprint, 3.44 tCO₂e solar saved & buyer certificate ready.',
+        resultTitle: 'Wire Factory — Credits Ready to Sell for Cash',
+        resultDesc: 'Your carbon credits are approved and ready to connect with real buyers.',
+        metrics: {
+          factoryName: 'Wire Factory (Demo Unit)',
+          kwh: 18500,
+          dieselL: 450,
+          solarKwh: 4200,
+          billRs: 162400
+        }
+      },
+      textile: {
+        title: 'Small Textile Shop',
+        step1: 'Project brought in: Solar & energy upgrade + bills (6,400 kWh, 180 L diesel).',
+        step2: 'Numbers verified: 6,400 kWh grid, 180 L HSD, 1,500 kWh solar & ₹58,900 total bill.',
+        step3: 'Ready to sell: ~5.73 tCO₂e footprint, 1.23 tCO₂e solar saved & buyer certificate ready.',
+        resultTitle: 'Small Textile Shop — Credits Ready to Sell for Cash',
+        resultDesc: 'Your green project is verified in under a minute and ready for real buyers.',
+        metrics: {
+          factoryName: 'Small Textile Shop (Demo Unit)',
+          kwh: 6400,
+          dieselL: 180,
+          solarKwh: 1500,
+          billRs: 58900
+        }
+      }
+    };
+
+    let demoBusy = false;
+    let lastUploadedDemo = null;
+    let currentCertData = null;
+
+    function resetDemoCards() {
+      for (let i = 1; i <= 3; i++) {
+        document.getElementById(`demo-card-${i}`).className = 'bg-white border-2 border-slateBlue/60 rounded-3xl p-6 transition-all shadow-soft';
+        const b = document.getElementById(`demo-badge-${i}`);
+        b.textContent = 'Waiting';
+        b.className = 'text-xs font-mono text-muted';
+      }
+      document.getElementById('demo-result').classList.add('hidden');
+    }
+
+    function playDemoData(d) {
+      if (demoBusy) return;
+      demoBusy = true;
+      currentCertData = buildCertificateData(d);
+      resetDemoCards();
+
+      const activateStep = (num, text) => {
+        const card = document.getElementById(`demo-card-${num}`);
+        const badge = document.getElementById(`demo-badge-${num}`);
+        const out = document.getElementById(`demo-out-${num}`);
+        card.className = 'bg-white border-2 border-forest rounded-3xl p-6 transition-all step-active';
+        badge.textContent = 'Working...';
+        badge.className = 'text-xs font-mono text-forest font-semibold';
+        out.textContent = text;
+        out.className = 'mt-5 pt-4 border-t border-hairline font-mono text-xs text-forest';
+      };
+
+      const finishStep = (num) => {
+        const card = document.getElementById(`demo-card-${num}`);
+        const badge = document.getElementById(`demo-badge-${num}`);
+        card.className = 'bg-white border-2 border-forest rounded-3xl p-6 transition-all shadow-soft';
+        badge.textContent = 'Done ✓';
+        badge.className = 'text-xs font-mono text-forest font-semibold';
+      };
+
+      activateStep(1, d.step1);
+      setTimeout(() => {
+        finishStep(1);
+        activateStep(2, d.step2);
+      }, 850);
+
+      setTimeout(() => {
+        finishStep(2);
+        activateStep(3, d.step3);
+      }, 1700);
+
+      setTimeout(() => {
+        finishStep(3);
+        document.getElementById('demo-result-title').textContent = d.resultTitle;
+        document.getElementById('demo-result-desc').textContent = d.resultDesc;
+        document.getElementById('demo-result').classList.remove('hidden');
+        demoBusy = false;
+        showToast('Demo Complete', `Verification summary ready for ${d.title}.`);
+      }, 2550);
+    }
+
+    function runDemo(type) {
+      playDemoData(demos[type]);
+    }
+
+    function runUploadedDemo() {
+      if (lastUploadedDemo) playDemoData(lastUploadedDemo);
+    }
+
+    // Utilities
+    function formatFileSize(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+    function randPick(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+    function formatINR(num) {
+      return Number(num).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function formatINRInt(num) {
+      return Math.round(Number(num)).toLocaleString('en-IN');
+    }
+    function padR(str, len) {
+      str = String(str);
+      return str.length >= len ? str.slice(0, len) : str + ' '.repeat(len - str.length);
+    }
+    function padL(str, len) {
+      str = String(str);
+      return str.length >= len ? str.slice(0, len) : ' '.repeat(len - str.length) + str;
+    }
+    function centerText(str, len) {
+      str = String(str);
+      if (str.length >= len) return str.slice(0, len);
+      const left = Math.floor((len - str.length) / 2);
+      const right = len - str.length - left;
+      return ' '.repeat(left) + str + ' '.repeat(right);
+    }
+
+    // Realistic Randomized Indian DISCOM Bill Generator
+    let currentGeneratedBill = null;
+
+    function generateDetailedIndianBill() {
+      const discoms = [
+        { name: 'MAHARASHTRA STATE ELECTRICITY DISTRIBUTION CO. LTD. (MSEDCL)', short: 'MSEDCL', circle: 'PUNE URBAN CIRCLE (BHOSARI)', division: 'BHOSARI INDUSTRIAL DIV-II', subDiv: 'CHINCHWAD MIDC SUB-DIV', gstin: '27AAACM9009D1Z1', cin: 'U40109MH2005SGC153645', tollFree: '1912 / 1800-233-3435', stateCode: '27', city: 'Pune, Maharashtra' },
+        { name: 'JHARKHAND BIJLI VITRAN NIGAM LIMITED (JBVNL)', short: 'JBVNL', circle: 'JAMSHEDPUR ELECTRIC SUPPLY CIRCLE', division: 'ADITYAPUR INDUSTRIAL DIVISION', subDiv: 'GAMHARIA PHASE-IV SUB-DIV', gstin: '20AADCJ7508P1Z4', cin: 'U40108JH2013SGC001702', tollFree: '1912 / 1800-345-6570', stateCode: '20', city: 'Adityapur, Jamshedpur, Jharkhand' },
+        { name: 'TATA POWER-DDL / TATA POWER INDUSTRIAL SUPPLY', short: 'TATA-PWR', circle: 'MUMBAI SUBURBAN & THANE CIRCLE', division: 'THANE BELAPUR INDUSTRIAL DIV', subDiv: 'RABALE MIDC SUB-DIV', gstin: '27AAACT0054A1Z9', cin: 'L28920MH1919PLC000567', tollFree: '1800-209-5161', stateCode: '27', city: 'Navi Mumbai, Maharashtra' },
+        { name: 'BANGALORE ELECTRICITY SUPPLY COMPANY LIMITED (BESCOM)', short: 'BESCOM', circle: 'BANGALORE NORTH INDUSTRIAL CIRCLE', division: 'PEENYA INDUSTRIAL DIVISION-I', subDiv: 'PEENYA 2ND STAGE SUB-DIV', gstin: '29AACCB1412K1Z6', cin: 'U40109KA2002SGC030438', tollFree: '1912 / 080-2287-3333', stateCode: '29', city: 'Peenya, Bengaluru, Karnataka' },
+        { name: 'DAKSHIN GUJARAT VIJ COMPANY LIMITED (DGVCL)', short: 'DGVCL', circle: 'SURAT INDUSTRIAL CIRCLE', division: 'PANDESARA GIDC DIVISION', subDiv: 'SACHIN GIDC SUB-DIV', gstin: '24AABCD1570L1Z3', cin: 'U40102GJ2003SGC042909', tollFree: '19123 / 1800-233-3003', stateCode: '24', city: 'Surat, Gujarat' },
+        { name: 'PUNJAB STATE POWER CORPORATION LIMITED (PSPCL)', short: 'PSPCL', circle: 'LUDHIANA INDUSTRIAL CIRCLE', division: 'FOCAL POINT DIVISION-III', subDiv: 'GILL ROAD SUB-DIV', gstin: '03AAFCP5120H1Z8', cin: 'U40109PB2010SGC033813', tollFree: '1912 / 1800-180-1512', stateCode: '03', city: 'Ludhiana, Punjab' }
+      ];
+
+      const factories = [
+        'SHREE GANESH WIRE & FASTENERS PVT. LTD.',
+        'BHARAT PRECISION FORGINGS & STAMPINGS',
+        'MAHAVIR AGRO & TEXTILE SPINNING MILLS',
+        'VISHWAKARMA ALLOYS & ENGINEERING WORKS',
+        'NARMADA POLY-PACKAGING INDUSTRIES',
+        'SURYA AUTO COMPONENTS & CNC WORKS'
+      ];
+      const plots = [
+        'Plot No. E-42, MIDC Industrial Area',
+        'Plot No. B-17, Phase-II, Industrial Estate',
+        'Shed No. 11 & 12, GIDC Sector-4',
+        'Plot No. A-89, Focal Point Extension'
+      ];
+      const months = [
+        { name: 'October 2026', short: 'OCT26', billDate: '04-11-2026', dueDate: '19-11-2026', period: '01-10-2026 to 31-10-2026' },
+        { name: 'November 2026', short: 'NOV26', billDate: '05-12-2026', dueDate: '20-12-2026', period: '01-11-2026 to 30-11-2026' },
+        { name: 'December 2026', short: 'DEC26', billDate: '04-01-2027', dueDate: '19-01-2027', period: '01-12-2026 to 31-12-2026' }
+      ];
+
+      const d = randPick(discoms);
+      const factory = randPick(factories);
+      const plot = randPick(plots);
+      const m = randPick(months);
+      const billNo = `${d.short}/${m.short}/${randInt(100000, 999999)}`;
+      const caNo = `${randInt(1000, 9999)}${randInt(100000, 999999)}`;
+      const meterNo = `MTR-${d.short.slice(0, 3)}-${randInt(100000, 999999)}`;
+      const consumerGstin = `${d.stateCode}AAB${String.fromCharCode(randInt(65, 90))}${String.fromCharCode(randInt(65, 90))}${randInt(1000, 9999)}F1Z${randInt(1, 9)}`;
+
+      const sanctionedLoad = randPick([75, 100, 150, 200, 250]);
+      const contractDemand = Math.round(sanctionedLoad * 0.85);
+      const maxDemandRecorded = Math.round(contractDemand * (0.72 + Math.random() * 0.22) * 10) / 10;
+      const mf = randPick([1, 2, 5]);
+      const netKwh = randInt(8500, 42000);
+      const prevReading = randInt(12000, 65000);
+      const currReading = prevReading + Math.round(netKwh / mf);
+      const powerFactor = (0.92 + Math.random() * 0.07).toFixed(2);
+      const kvah = Math.round(netKwh / parseFloat(powerFactor));
+
+      const normalUnits = Math.round(netKwh * 0.56);
+      const peakUnits = Math.round(netKwh * 0.24);
+      const offPeakUnits = netKwh - normalUnits - peakUnits;
+
+      const demandCharges = maxDemandRecorded * 410.0;
+      const energyNormalAmt = normalUnits * 7.85;
+      const energyPeakAmt = peakUnits * 9.45;
+      const energyOffPeakAmt = offPeakUnits * 6.35;
+      const totalEnergyAmt = energyNormalAmt + energyPeakAmt + energyOffPeakAmt;
+      const fpppaAmt = netKwh * 0.72;
+      const electricityDuty = (totalEnergyAmt + demandCharges) * 0.075;
+      const meterRent = 650.0;
+
+      const solarCapKw = randPick([20, 30, 50, 75, 100]);
+      const solarGrossKwh = Math.round(solarCapKw * (105 + Math.random() * 30));
+      const solarSelfKwh = Math.round(solarGrossKwh * 0.7);
+      const solarExportKwh = solarGrossKwh - solarSelfKwh;
+      const solarCreditAmt = solarExportKwh * 4.25;
+
+      const netPayableBeforeDue = Math.max(0, Math.round(demandCharges + totalEnergyAmt + fpppaAmt + electricityDuty + meterRent - solarCreditAmt));
+      const netPayableAfterDue = netPayableBeforeDue + 1250;
+
+      const dgLiters = randInt(180, 920);
+      const dgRate = (90.5 + Math.random() * 4.0).toFixed(2);
+      const dgTotalCost = Math.round(dgLiters * parseFloat(dgRate));
+
+      const W = 78;
+      const line = '═'.repeat(W);
+      const thin = '─'.repeat(W);
+      const box = (text) => `║${padR(' ' + text, W)}║`;
+      const boxC = (text) => `║${centerText(text, W)}║`;
+      const row2 = (l, r) => {
+        const left = ' ' + l;
+        const right = r + ' ';
+        const gap = Math.max(1, W - left.length - right.length);
+        return `║${left}${' '.repeat(gap)}${right}║`;
+      };
+
+      const billText = [
+        `╔${line}╗`,
+        boxC(d.name),
+        boxC(`Circle: ${d.circle} | Div: ${d.division}`),
+        boxC(`GSTIN: ${d.gstin} | CIN: ${d.cin} | Care: ${d.tollFree}`),
+        `╠${line}╣`,
+        boxC(`TAX INVOICE / ELECTRICITY BILL FOR ${m.name.toUpperCase()}`),
+        `╠${line}╣`,
+        row2(`Bill No.      : ${billNo}`, `Bill Date   : ${m.billDate}`),
+        row2(`Consumer No.  : ${caNo}`, `Due Date    : ${m.dueDate}`),
+        row2(`Billing Period: ${m.period}`, `Meter No.   : ${meterNo}`),
+        row2(`Sanct. Load   : ${sanctionedLoad} kVA`, `Contract Dem: ${contractDemand} kVA`),
+        box(`Consumer Name : ${factory}`),
+        box(`Address       : ${plot}, ${d.city}`),
+        box(`Consumer GSTIN: ${consumerGstin}`),
+        `╠${line}╣`,
+        boxC('1. METER READING & CONSUMPTION DETAILS'),
+        `╟${thin}╢`,
+        box(`${padR('Parameter', 18)} ${padL('Prev Rdg', 10)} ${padL('Curr Rdg', 10)} ${padL('Mult.Fac', 9)} ${padL('Net Units', 11)} ${padL('Unit', 12)}`),
+        `╟${thin}╢`,
+        box(`${padR('Active Energy', 18)} ${padL(prevReading, 10)} ${padL(currReading, 10)} ${padL(mf, 9)} ${padL(netKwh.toLocaleString('en-IN'), 11)} ${padL('kWh', 12)}`),
+        box(`${padR('Apparent Energy', 18)} ${padL('-', 10)} ${padL('-', 10)} ${padL(mf, 9)} ${padL(kvah.toLocaleString('en-IN'), 11)} ${padL('kVAh', 12)}`),
+        box(`${padR('Max Demand (MD)', 18)} ${padL('-', 10)} ${padL(maxDemandRecorded, 10)} ${padL('1.0', 9)} ${padL(maxDemandRecorded, 11)} ${padL('kVA', 12)}`),
+        box(`${padR('Avg Power Factor', 18)} ${padL('-', 10)} ${padL(powerFactor, 10)} ${padL('-', 9)} ${padL(powerFactor, 11)} ${padL('PF', 12)}`),
+        `╠${line}╣`,
+        boxC('2. ENERGY & FIXED CHARGES BREAKDOWN (INR)'),
+        `╟${thin}╢`,
+        box(`${padR('Charge Description', 36)} ${padL('Units / Qty', 12)} ${padL('Rate (Rs)', 10)} ${padL('Amount (Rs)', 15)}`),
+        `╟${thin}╢`,
+        box(`${padR('Fixed / Demand Charges', 36)} ${padL(maxDemandRecorded + ' kVA', 12)} ${padL('410.00', 10)} ${padL(formatINR(demandCharges), 15)}`),
+        box(`${padR('TOD Energy - Normal', 36)} ${padL(normalUnits + ' kWh', 12)} ${padL('7.85', 10)} ${padL(formatINR(energyNormalAmt), 15)}`),
+        box(`${padR('TOD Energy - Peak', 36)} ${padL(peakUnits + ' kWh', 12)} ${padL('9.45', 10)} ${padL(formatINR(energyPeakAmt), 15)}`),
+        box(`${padR('TOD Energy - OffPeak', 36)} ${padL(offPeakUnits + ' kWh', 12)} ${padL('6.35', 10)} ${padL(formatINR(energyOffPeakAmt), 15)}`),
+        box(`${padR('Fuel Surcharge (FPPPA)', 36)} ${padL(netKwh + ' kWh', 12)} ${padL('0.72', 10)} ${padL(formatINR(fpppaAmt), 15)}`),
+        box(`${padR('Electricity Duty (7.5%)', 36)} ${padL('7.5%', 12)} ${padL('-', 10)} ${padL(formatINR(electricityDuty), 15)}`),
+        box(`${padR('Meter Rent & Telemetry', 36)} ${padL('1 Mo', 12)} ${padL('650.00', 10)} ${padL(formatINR(meterRent), 15)}`),
+        box(`${padR('Less: Solar Net-Meter Credit', 36)} ${padL(solarExportKwh + ' kWh', 12)} ${padL('4.25', 10)} ${padL('-' + formatINR(solarCreditAmt), 15)}`),
+        `╟${thin}╢`,
+        row2('TOTAL NET PAYABLE BEFORE DUE DATE (' + m.dueDate + ')', 'Rs. ' + formatINRInt(netPayableBeforeDue) + '.00'),
+        row2('TOTAL PAYABLE AFTER DUE DATE', 'Rs. ' + formatINRInt(netPayableAfterDue) + '.00'),
+        `╠${line}╣`,
+        boxC('3. ROOFTOP SOLAR NET-METERING STATEMENT'),
+        `╟${thin}╢`,
+        row2(`Solar Installed Capacity: ${solarCapKw} kWp`, `Net-Meter ID: SOL-${randInt(10000, 99999)}`),
+        row2(`Gross Solar Generation  : ${solarGrossKwh.toLocaleString('en-IN')} kWh`, `Self-Consumed: ${solarSelfKwh.toLocaleString('en-IN')} kWh`),
+        row2(`Exported to DISCOM Grid : ${solarExportKwh.toLocaleString('en-IN')} kWh`, `Grid Credit  : Rs. ${formatINR(solarCreditAmt)}`),
+        `╠${line}╣`,
+        boxC('4. DIESEL GENERATOR (DG) FUEL LOG / ADDENDUM'),
+        `╟${thin}╢`,
+        row2(`Diesel Purchased (L): ${dgLiters} L`, `Rate/Liter  : Rs. ${dgRate}`),
+        row2(`Total Diesel Fuel Cost`, `Rs. ${formatINRInt(dgTotalCost)}.00`),
+        `╠${line}╣`,
+        boxC('Sample computer-generated bill for the CARBONIZE live demo only.'),
+        `╚${line}╝`
+      ].join('\n');
+
+      return {
+        filename: `${d.short.toLowerCase()}-bill-${m.short.toLowerCase()}-${randInt(100, 999)}.txt`,
+        text: billText,
+        discomShort: d.short,
+        factory,
+        month: m.name,
+        netKwh,
+        dgLiters,
+        solarGrossKwh,
+        netPayableBeforeDue
+      };
+    }
+
+    function downloadSampleBill() {
+      currentGeneratedBill = generateDetailedIndianBill();
+      downloadCurrentGeneratedBill();
+    }
+
+    function downloadCurrentGeneratedBill() {
+      if (!currentGeneratedBill) currentGeneratedBill = generateDetailedIndianBill();
+      const blob = new Blob([currentGeneratedBill.text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = currentGeneratedBill.filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Sample Bill Downloaded', `${currentGeneratedBill.filename} (${currentGeneratedBill.discomShort}) is ready.`);
+    }
+
+    function openSampleBillPreview() {
+      currentGeneratedBill = generateDetailedIndianBill();
+      document.getElementById('preview-bill-subtitle').textContent = `${currentGeneratedBill.discomShort} • ${currentGeneratedBill.factory} • ${currentGeneratedBill.month}`;
+      document.getElementById('bill-preview-content').textContent = currentGeneratedBill.text;
+      document.getElementById('bill-preview-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function regenerateAndPreviewBill() {
+      currentGeneratedBill = generateDetailedIndianBill();
+      document.getElementById('preview-bill-subtitle').textContent = `${currentGeneratedBill.discomShort} • ${currentGeneratedBill.factory} • ${currentGeneratedBill.month}`;
+      document.getElementById('bill-preview-content').textContent = currentGeneratedBill.text;
+      showToast('New Bill Generated', `Loaded ${currentGeneratedBill.discomShort} bill for ${currentGeneratedBill.month}.`);
+    }
+
+    function closeSampleBillPreview() {
+      document.getElementById('bill-preview-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function parseBillTextAndBuildDemo(text, labelName, sizeStr) {
+      const activeKwhMatch = text.match(/Active Energy\s+[\d,]+\s+[\d,]+\s+[\d.]+\s+([\d,]+)\s+kWh/i);
+      const genericKwhMatch = text.match(/([\d,]+)\s*(?:kwh|units?)/i);
+      const kwhVal = activeKwhMatch ? activeKwhMatch[1] : (genericKwhMatch ? genericKwhMatch[1] : '12,450');
+
+      const dgMatch = text.match(/Diesel Purchased\s*\(L\)\s*:\s*([\d,]+)\s*L/i) || text.match(/([\d,]+)\s*(?:l|ltr|litres?|liters?)/i);
+      const dieselVal = dgMatch ? dgMatch[1] : '310';
+
+      const solarMatch = text.match(/Gross Solar Generation\s*:\s*([\d,]+)\s*kWh/i) || text.match(/solar[^\n\d]*([\d,]+)/i);
+      const solarVal = solarMatch ? solarMatch[1] : null;
+
+      const totalMatch = text.match(/TOTAL NET PAYABLE BEFORE DUE DATE[^R]*Rs\.\s*([\d,]+)/i) || text.match(/(?:rs\.?|inr|₹)\s*([\d,]+)/i);
+      const billAmt = totalMatch ? `₹${totalMatch[1]}` : 'bill read';
+
+      const kwhNum = parseInt(String(kwhVal).replace(/,/g, ''), 10) || 12450;
+      const dieselNum = parseInt(String(dieselVal).replace(/,/g, ''), 10) || 310;
+      const solarNum = solarVal ? (parseInt(String(solarVal).replace(/,/g, ''), 10) || 0) : 0;
+      const billNum = totalMatch ? (parseInt(String(totalMatch[1]).replace(/,/g, ''), 10) || 0) : 0;
+
+      const co2 = (((kwhNum * 0.82) + (dieselNum * 2.68)) / 1000).toFixed(2);
+      const solarSaved = ((solarNum * 0.82) / 1000).toFixed(2);
+
+      return {
+        title: labelName,
+        step1: `Loaded ${labelName}${sizeStr ? ' (' + sizeStr + ')' : ''} — ready for automated parsing.`,
+        step2: `Extracted ${kwhVal} kWh, ${dieselVal} L diesel${solarVal ? ', ' + solarVal + ' kWh solar' : ''} (${billAmt}).`,
+        step3: `Estimated ${co2} tCO₂e footprint${solarNum > 0 ? ', ' + solarSaved + ' tCO₂e solar saved' : ''} — ready for certificate.`,
+        resultTitle: `${labelName} — Verification Summary Ready`,
+        resultDesc: `Extracted ${kwhVal} kWh, ${dieselVal} L diesel${solarVal ? ', ' + solarVal + ' kWh solar' : ''} & total payable ${billAmt}.`,
+        metrics: {
+          factoryName: currentGeneratedBill && labelName === currentGeneratedBill.filename
+            ? currentGeneratedBill.factory
+            : labelName.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' '),
+          kwh: kwhNum,
+          dieselL: dieselNum,
+          solarKwh: solarNum,
+          billRs: billNum
+        }
+      };
+    }
+
+    function testGeneratedBillInDemo() {
+      if (!currentGeneratedBill) currentGeneratedBill = generateDetailedIndianBill();
+      closeSampleBillPreview();
+      const preview = document.getElementById('upload-preview');
+      const meta = document.getElementById('upload-file-meta');
+      const sizeStr = formatFileSize(new Blob([currentGeneratedBill.text]).size);
+      meta.textContent = `Loaded: ${currentGeneratedBill.filename} (${sizeStr})`;
+      preview.classList.remove('hidden');
+
+      lastUploadedDemo = parseBillTextAndBuildDemo(currentGeneratedBill.text, currentGeneratedBill.filename, sizeStr);
+      playDemoData(lastUploadedDemo);
+    }
+
+    function handleFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const name = file.name;
+      const sizeStr = formatFileSize(file.size);
+      const lower = name.toLowerCase();
+      const isTextLike = lower.endsWith('.txt') || lower.endsWith('.csv') || file.type.startsWith('text/');
+
+      const preview = document.getElementById('upload-preview');
+      document.getElementById('upload-file-meta').textContent = `Loaded: ${name} (${sizeStr})`;
+      preview.classList.remove('hidden');
+
+      if (isTextLike) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          lastUploadedDemo = parseBillTextAndBuildDemo(String(e.target.result || ''), name, sizeStr);
+          playDemoData(lastUploadedDemo);
+        };
+        reader.onerror = () => {
+          lastUploadedDemo = parseBillTextAndBuildDemo('Active Energy 0 0 1 9,800 kWh Diesel Purchased (L): 220 L Gross Solar Generation: 2,100 kWh Rs. 89,500', name, sizeStr);
+          playDemoData(lastUploadedDemo);
+        };
+        reader.readAsText(file);
+      } else {
+        const fileKind = lower.endsWith('.pdf') ? 'PDF bill' : 'bill image';
+        lastUploadedDemo = {
+          title: name,
+          step1: `Uploaded ${fileKind}: ${name} (${sizeStr}).`,
+          step2: `Demo OCR summary: ~11,200 kWh, ~280 L diesel, ~2,400 kWh solar.`,
+          step3: `Estimated 9.93 tCO₂e footprint, 1.97 tCO₂e solar saved — certificate ready.`,
+          resultTitle: `${name} — Demo Summary Ready`,
+          resultDesc: `Preview complete for your ${fileKind}. Join early access to run full OCR on monthly bills.`,
+          metrics: {
+            factoryName: name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' '),
+            kwh: 11200,
+            dieselL: 280,
+            solarKwh: 2400,
+            billRs: 102400
+          }
+        };
+        playDemoData(lastUploadedDemo);
+      }
+    }
+
+    // Certificate Generator (1200×850 Warm Cream + Deep Forest Green + Slate Blue Double Border)
+    function buildCertificateData(d) {
+      const m = (d && d.metrics) ? d.metrics : {
+        factoryName: (d && d.title) ? d.title : 'Indian MSME Project',
+        kwh: 12450,
+        dieselL: 310,
+        solarKwh: 2800,
+        billRs: 112000
+      };
+      const co2Tonnes = ((m.kwh * 0.82) + (m.dieselL * 2.68)) / 1000;
+      const solarSavedTonnes = (m.solarKwh * 0.82) / 1000;
+      const savingsRs = Math.round(solarSavedTonnes * 1450 + (m.solarKwh * 4.25));
+      const dateStr = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      return {
+        certId: `CRB-2026-${randInt(1000, 9999)}`,
+        dateStr,
+        factoryName: String(m.factoryName || 'Project Unit').toUpperCase(),
+        kwh: m.kwh,
+        dieselL: m.dieselL,
+        solarKwh: m.solarKwh,
+        billRs: m.billRs,
+        co2Tonnes: co2Tonnes.toFixed(2),
+        solarSavedTonnes: solarSavedTonnes.toFixed(2),
+        savingsRs
+      };
+    }
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function renderCertificateCanvas(data) {
+      const canvas = document.getElementById('certificate-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = 1200;
+      const H = 850;
+      canvas.width = W;
+      canvas.height = H;
+
+      // Warm Cream Background
+      ctx.fillStyle = '#F6F4EE';
+      ctx.fillRect(0, 0, W, H);
+
+      // Outer Slate-Blue Double Border
+      drawRoundRect(ctx, 28, 28, W - 56, H - 56, 20);
+      ctx.strokeStyle = '#4B648E';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      drawRoundRect(ctx, 42, 42, W - 84, H - 84, 14);
+      ctx.strokeStyle = '#18392B';
+      ctx.lineWidth = 1.25;
+      ctx.stroke();
+
+      // Top Metadata
+      ctx.textBaseline = 'top';
+      ctx.font = '600 14px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#5A615D';
+      ctx.textAlign = 'left';
+      ctx.fillText(`CERT ID: ${data.certId}`, 76, 76);
+      ctx.textAlign = 'right';
+      ctx.fillText(`DATE ISSUED: ${data.dateStr}`, W - 76, 76);
+
+      // CARBONIZE Wordmark with subtle terracotta shadow + molecular/leaf accent
+      ctx.textAlign = 'center';
+      ctx.font = '700 54px "Cormorant Garamond", Georgia, serif';
+      ctx.fillStyle = 'rgba(140, 88, 58, 0.35)';
+      ctx.fillText('CARBONIZE', W / 2 + 2, 102);
+      ctx.fillStyle = '#18392B';
+      ctx.fillText('CARBONIZE', W / 2, 100);
+
+      // Minimal molecule dots beside C
+      const logoLeft = W / 2 - 178;
+      ctx.strokeStyle = '#18392B';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(logoLeft + 18, 128);
+      ctx.lineTo(logoLeft + 27, 120);
+      ctx.moveTo(logoLeft + 18, 128);
+      ctx.lineTo(logoLeft + 27, 136);
+      ctx.stroke();
+      ctx.fillStyle = '#F6F4EE';
+      [[logoLeft + 17, 128], [logoLeft + 28, 119], [logoLeft + 28, 137]].forEach(([cx, cy]) => {
+        ctx.beginPath();
+        ctx.arc(cx, cy, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      // Tagline
+      ctx.font = '500 11px "Inter", sans-serif';
+      ctx.fillStyle = '#1F2421';
+      ctx.fillText('ZERO EMISSION, NEW VISION', W / 2, 158);
+
+      // Divider
+      ctx.strokeStyle = '#C9C4B8';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(76, 186);
+      ctx.lineTo(W - 76, 186);
+      ctx.stroke();
+
+      // Title
+      ctx.fillStyle = '#8C583A';
+      ctx.font = '600 13px "Inter", sans-serif';
+      ctx.fillText('CREDIBLE CARBON MARKET SUMMARY', W / 2, 210);
+
+      ctx.fillStyle = '#18392B';
+      ctx.font = '700 36px "Inter", sans-serif';
+      ctx.fillText('Certificate of Verified Carbon Assessment', W / 2, 236);
+
+      // Business / Project Name Box
+      drawRoundRect(ctx, 160, 298, W - 320, 68, 14);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.strokeStyle = '#4B648E';
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      ctx.fillStyle = '#1F2421';
+      ctx.font = '700 26px "Inter", sans-serif';
+      const displayFactory = data.factoryName.length > 42 ? data.factoryName.slice(0, 40) + '…' : data.factoryName;
+      ctx.fillText(displayFactory, W / 2, 319);
+
+      // 1. Verified Metrics
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#4B648E';
+      ctx.font = '600 13px "JetBrains Mono", monospace';
+      ctx.fillText('1. VERIFIED BILL & PROJECT METRICS', 76, 402);
+
+      const mBoxY = 430;
+      const mGap = 20;
+      const mW = (W - 152 - mGap * 3) / 4;
+      const metricsList = [
+        { label: 'ELECTRICITY USED', val: `${Number(data.kwh).toLocaleString('en-IN')} kWh` },
+        { label: 'DIESEL USED (DG)', val: `${Number(data.dieselL).toLocaleString('en-IN')} L` },
+        { label: 'SOLAR GENERATED', val: `${Number(data.solarKwh).toLocaleString('en-IN')} kWh` },
+        { label: 'TOTAL BILL AMOUNT', val: data.billRs > 0 ? `₹${Number(data.billRs).toLocaleString('en-IN')}` : 'Verified' }
+      ];
+
+      metricsList.forEach((item, idx) => {
+        const bx = 76 + idx * (mW + mGap);
+        drawRoundRect(ctx, bx, mBoxY, mW, 108, 14);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.strokeStyle = '#C9C4B8';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = '#5A615D';
+        ctx.font = '600 11px "JetBrains Mono", monospace';
+        ctx.fillText(item.label, bx + 20, mBoxY + 26);
+
+        ctx.fillStyle = '#1F2421';
+        ctx.font = '600 24px "JetBrains Mono", monospace';
+        ctx.fillText(item.val, bx + 20, mBoxY + 58);
+      });
+
+      // 2. Calculated Outcomes
+      ctx.fillStyle = '#4B648E';
+      ctx.font = '600 13px "JetBrains Mono", monospace';
+      ctx.fillText('2. CALCULATED CARBON & CREDIT OUTCOMES', 76, 568);
+
+      const oBoxY = 596;
+      const oGap = 22;
+      const oW = (W - 152 - oGap * 2) / 3;
+      const outcomesList = [
+        { label: 'ESTIMATED CO₂ FOOTPRINT', val: `${data.co2Tonnes} tCO₂e`, color: '#1F2421', border: '#C9C4B8' },
+        { label: 'SOLAR CO₂ SAVED', val: `${data.solarSavedTonnes} tCO₂e`, color: '#18392B', border: '#4B648E' },
+        { label: 'EST. CREDIT VALUE', val: `₹${Number(data.savingsRs).toLocaleString('en-IN')}`, color: '#18392B', border: '#18392B' }
+      ];
+
+      outcomesList.forEach((item, idx) => {
+        const bx = 76 + idx * (oW + oGap);
+        drawRoundRect(ctx, bx, oBoxY, oW, 118, 14);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.strokeStyle = item.border;
+        ctx.lineWidth = idx === 2 ? 2.2 : 1.6;
+        ctx.stroke();
+
+        ctx.fillStyle = idx === 0 ? '#5A615D' : '#18392B';
+        ctx.font = '600 11px "JetBrains Mono", monospace';
+        ctx.fillText(item.label, bx + 22, oBoxY + 26);
+
+        ctx.fillStyle = item.color;
+        ctx.font = '700 32px "Inter", sans-serif';
+        ctx.fillText(item.val, bx + 22, oBoxY + 58);
+      });
+
+      // Footer Note
+      ctx.strokeStyle = '#C9C4B8';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(76, 746);
+      ctx.lineTo(W - 76, 746);
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#18392B';
+      ctx.font = '600 13px "Inter", sans-serif';
+      ctx.fillText('CARBONIZE — A simpler bridge to credible carbon markets.', W / 2, 766);
+      ctx.fillStyle = '#5A615D';
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      ctx.fillText('Sample digital certificate generated in-browser for demonstration purposes.', W / 2, 790);
+    }
+
+    function openCertificatePreview() {
+      if (!currentCertData) currentCertData = buildCertificateData(demos.wire);
+      renderCertificateCanvas(currentCertData);
+      document.getElementById('cert-preview-subtitle').textContent = `${currentCertData.certId} • ${currentCertData.factoryName} • 1200×850 PNG`;
+      document.getElementById('cert-preview-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCertificatePreview() {
+      document.getElementById('cert-preview-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function downloadFinalCertificate() {
+      if (!currentCertData) currentCertData = buildCertificateData(demos.wire);
+      renderCertificateCanvas(currentCertData);
+      const canvas = document.getElementById('certificate-canvas');
+      const safeName = currentCertData.factoryName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 32) || 'project';
+      const filename = `CARBONIZE-Certificate-${safeName}.png`;
+
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Certificate Downloaded', `Saved ${filename} to your device.`);
+    }
+
+    // Modal Backdrop & Escape handling
+    document.getElementById('bill-preview-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'bill-preview-modal') closeSampleBillPreview();
+    });
+    document.getElementById('cert-preview-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'cert-preview-modal') closeCertificatePreview();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeSampleBillPreview();
+        closeCertificatePreview();
+      }
+    });
+
+    // Solar & Green Project Credit Estimator
+    function updateSolar(kwVal) {
+      const kw = parseInt(kwVal, 10);
+      document.getElementById('solar-kw-val').textContent = `${kw} kW`;
+      const yearlyKwh = kw * 1440;
+      const co2Saved = (yearlyKwh * 0.82) / 1000;
+      const low = kw * 900;
+      const high = kw * 1500;
+      document.getElementById('solar-co2').textContent = `${co2Saved.toFixed(1)} tCO₂e`;
+      document.getElementById('solar-payout').textContent = `₹${low.toLocaleString('en-IN')} – ₹${high.toLocaleString('en-IN')}`;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateSolar(50);
+    });
+  </script>
+</body>
+</html>
